@@ -4,6 +4,7 @@ import "admin-lte/dist/js/adminlte.min.js";
 import { createApp } from "vue";
 import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+import axios from "axios";
 import App from "./App.vue";
 import router from "./router";
 import { useUserStore } from "@/stores/user";
@@ -18,6 +19,15 @@ app.use(router);
 app.mount("#app");
 
 const userStore = useUserStore();
+
+axios.interceptors.request.use((config) => {
+    const token = userStore.getSanctumToken();
+    if (token && !config.headers.Authorization) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
+
 router.beforeEach(async (to, from) => {
     const { guarded } = to.meta;
     if (guarded === undefined) {
@@ -41,7 +51,7 @@ router.beforeEach(async (to, from) => {
         return { name: "auth.signin" };
     }
     if (!guarded && userStore.isAuthenticated) {
-        // if the route is not guarded and the user is authenticated, redirect to dashboard page
+        // if the route is guarded and the user is authenticated, redirect to dashboard page
         return { name: "dashboard" };
     }
 });

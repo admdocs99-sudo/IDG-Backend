@@ -4,8 +4,15 @@ import Signin from "@/components/auth/Signin.vue";
 import Signout from "@/components/auth/Signout.vue";
 import Signup from "@/components/auth/Signup.vue";
 import VerifyEmail from "@/components/auth/VerifyEmail.vue";
+import Profile from "@/components/auth/Profile.vue";
 import GoogleOAuth from "@/components/google-oauth/GoogleOAuth.vue";
 import Dashboard from "@/components/pages/Dashboard.vue";
+import Test from "@/components/pages/Test.vue";
+
+import Navbar from "@/components/includes/Navbar.vue";
+import Sidebar from "@/components/includes/Sidebar.vue";
+import Footer from "@/components/includes/Footer.vue";
+
 import { createRouter, createWebHistory } from "vue-router";
 
 const router = createRouter({
@@ -22,7 +29,7 @@ const router = createRouter({
             name: "auth.signout",
             component: Signout,
             // This route has no guarded meta because it use for both authenticated and unauthenticated users.
-            // The authentication state will be handled in the Signout component.
+            // The authentication state will be handled in the SignOut component.
         },
         {
             path: "/signup",
@@ -55,9 +62,36 @@ const router = createRouter({
             meta: { guarded: false },
         },
         {
+            path: "/profile",
+            name: "Profile",
+            components: {
+                navbar: Navbar,
+                sidebar: Sidebar,
+                footer: Footer,
+                default: Profile,
+            },
+            meta: { guarded: true },
+        },
+        {
             path: "/dashboard",
             name: "dashboard",
-            component: Dashboard,
+            components: {
+                navbar: Navbar,
+                sidebar: Sidebar,
+                footer: Footer,
+                default: Dashboard,
+            },
+            meta: { guarded: true },
+        },
+        {
+            path: "/tests",
+            name: "Tests",
+            components: {
+                navbar: Navbar,
+                sidebar: Sidebar,
+                footer: Footer,
+                default: Test,
+            },
             meta: { guarded: true },
         },
         {
