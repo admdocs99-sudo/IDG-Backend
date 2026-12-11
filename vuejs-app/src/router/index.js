@@ -8,6 +8,7 @@ import Profile from "@/components/auth/Profile.vue";
 import GoogleOAuth from "@/components/google-oauth/GoogleOAuth.vue";
 import Dashboard from "@/components/pages/Dashboard.vue";
 import Test from "@/components/pages/Test.vue";
+import Student from "@/components/pages/Student.vue";
 
 import Navbar from "@/components/includes/Navbar.vue";
 import Sidebar from "@/components/includes/Sidebar.vue";
@@ -91,6 +92,17 @@ const router = createRouter({
                 sidebar: Sidebar,
                 footer: Footer,
                 default: Test,
+            },
+            meta: { guarded: true },
+        },
+        {
+            path: "/students",
+            name: "Students",
+            components: {
+                navbar: Navbar,
+                sidebar: Sidebar,
+                footer: Footer,
+                default: Student,
             },
             meta: { guarded: true },
         },
