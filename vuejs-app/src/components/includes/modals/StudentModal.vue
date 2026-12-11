@@ -61,7 +61,38 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="mb-3 col-lg-6">
+                                            <div class="mb-3 col-lg-4">
+                                                <label class="form-label"
+                                                    >Gender</label
+                                                >
+                                                <select
+                                                    v-model="
+                                                        studentObj.gender_id
+                                                    "
+                                                    class="form-select"
+                                                    :class="{
+                                                        'is-invalid':
+                                                            !!studentErrObj.gender_id,
+                                                    }"
+                                                >
+                                                    <option
+                                                        v-for="{
+                                                            id,
+                                                            gd_kh_full,
+                                                        } in genders"
+                                                        :key="id"
+                                                        :value="id"
+                                                    >
+                                                        {{ gd_kh_full }}
+                                                    </option>
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    {{
+                                                        studentErrObj.gender_id
+                                                    }}
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-lg-4">
                                                 <label class="form-label"
                                                     >Date of Birth</label
                                                 >
@@ -89,7 +120,7 @@
                                                     {{ studentErrObj.dob }}
                                                 </div>
                                             </div>
-                                            <div class="mb-3 col-lg-6">
+                                            <div class="mb-3 col-lg-4">
                                                 <label class="form-label"
                                                     >Phone Number</label
                                                 >
@@ -122,6 +153,101 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="row">
+                                            <div class="mb-3 col-lg-4">
+                                                <label class="form-label"
+                                                    >Ethnicity</label
+                                                >
+                                                <select
+                                                    v-model="
+                                                        studentObj.ethnicity_id
+                                                    "
+                                                    class="form-select"
+                                                    :class="{
+                                                        'is-invalid':
+                                                            !!studentErrObj.ethnicity_id,
+                                                    }"
+                                                >
+                                                    <option
+                                                        v-for="{
+                                                            id,
+                                                            eth_kh,
+                                                        } in ethnicities"
+                                                        :key="id"
+                                                        :value="id"
+                                                    >
+                                                        {{ eth_kh }}
+                                                    </option>
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    {{
+                                                        studentErrObj.ethnicity_id
+                                                    }}
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-lg-4">
+                                                <label class="form-label"
+                                                    >Nationality</label
+                                                >
+                                                <select
+                                                    v-model="
+                                                        studentObj.nationality_id
+                                                    "
+                                                    class="form-select"
+                                                    :class="{
+                                                        'is-invalid':
+                                                            !!studentErrObj.nationality_id,
+                                                    }"
+                                                >
+                                                    <option
+                                                        v-for="{
+                                                            id,
+                                                            nat_kh,
+                                                        } in nationalities"
+                                                        :key="id"
+                                                        :value="id"
+                                                    >
+                                                        {{ nat_kh }}
+                                                    </option>
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    {{
+                                                        studentErrObj.nationality_id
+                                                    }}
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-lg-4">
+                                                <label class="form-label"
+                                                    >Religion</label
+                                                >
+                                                <select
+                                                    v-model="
+                                                        studentObj.religion_id
+                                                    "
+                                                    class="form-select"
+                                                    :class="{
+                                                        'is-invalid':
+                                                            !!studentErrObj.religion_id,
+                                                    }"
+                                                >
+                                                    <option
+                                                        v-for="{
+                                                            id,
+                                                            rel_kh,
+                                                        } in religions"
+                                                        :key="id"
+                                                        :value="id"
+                                                    >
+                                                        {{ rel_kh }}
+                                                    </option>
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    {{
+                                                        studentErrObj.religion_id
+                                                    }}
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -146,10 +272,22 @@
 </template>
 
 <script setup>
-import { reactive, onMounted } from "vue";
+import { ref, reactive, onMounted } from "vue";
+import { CloseModal, LoadingModal, MessageModal } from "@/functions/swal";
+import {
+    apiGetAllGenders,
+    apiGetAllNationalities,
+    apiGetAllEthnicities,
+    apiGetAllReligions,
+} from "@/functions/api/asset";
 import { VueDatePicker } from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import { showBsModal, hideBsModal } from "@/functions/modal";
+
+const genders = ref([]);
+const nationalities = ref([]);
+const ethnicities = ref([]);
+const religions = ref([]);
 
 const studentObj = reactive({
     id: null,
@@ -207,7 +345,40 @@ onMounted(async () => {
     document
         .getElementById("STUDENT-MODAL")
         ?.addEventListener("hide.bs.modal", resetAllState);
+    try {
+        LoadingModal();
+        await Promise.all([
+            generateGenders(),
+            generateNationalities(),
+            generateEthnicities(),
+            generateReligions(),
+        ]);
+        return CloseModal();
+    } catch (error) {
+        return MessageModal({
+            icon: "error",
+            title: "Error",
+            text: error.response?.data?.message || error.message,
+        });
+    }
 });
+
+async function generateGenders() {
+    const response = await apiGetAllGenders();
+    genders.value = response.data.genders;
+}
+async function generateNationalities() {
+    const response = await apiGetAllNationalities();
+    nationalities.value = response.data.nationalities;
+}
+async function generateEthnicities() {
+    const response = await apiGetAllEthnicities();
+    ethnicities.value = response.data.ethnicities;
+}
+async function generateReligions() {
+    const response = await apiGetAllReligions();
+    religions.value = response.data.religions;
+}
 
 const showModal = () => showBsModal("#STUDENT-MODAL");
 const hideModal = () => hideBsModal("#STUDENT-MODAL");
