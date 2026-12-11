@@ -11,8 +11,13 @@
                                 type="text"
                                 class="form-control"
                                 placeholder="Search"
+                                aria-label="Search table"
                             />
-                            <button class="btn btn-outline-secondary" type="button">
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                aria-label="Search"
+                            >
                                 <i class="fas fa-search"></i>
                             </button>
                         </div>
@@ -58,6 +63,15 @@
                                 :render="cell.column.columnDef.cell"
                                 :props="cell.getContext()"
                             />
+                        </td>
+                    </tr>
+                    <tr v-if="table.getRowModel().rows.length === 0">
+                        <td
+                            :colspan="table.getAllColumns().length"
+                            class="py-5 text-center text-secondary"
+                        >
+                            <i class="fas fa-inbox fa-2x d-block mb-2"></i>
+                            No records found
                         </td>
                     </tr>
                 </tbody>

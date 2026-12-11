@@ -12,6 +12,20 @@ class GoogleOAuthController extends Controller
 {
     function googleOAuthRedirect(Request $request)
     {
+        $clientId = config('services.google.client_id');
+        $clientSecret = config('services.google.client_secret');
+
+        if (
+            !$clientId ||
+            !$clientSecret ||
+            str_contains($clientId, 'your_google_oauth_client_id') ||
+            str_contains($clientSecret, 'your_google_oauth_client_secret')
+        ) {
+            return response([
+                'message' => 'Google sign-in is not configured yet. Add valid GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET values to laravel-app/.env.',
+            ], 422);
+        }
+
         $callback_url = $request->query('callback_url', '');
 
         $redirectUrl = Socialite::driver('google')

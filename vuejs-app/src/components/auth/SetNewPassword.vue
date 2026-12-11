@@ -1,83 +1,69 @@
 <template>
-    <div class="login-page">
-        <div class="login-box">
-            <div class="card card-outline card-primary">
-                <div class="card-header text-center">
-                    <router-link to="/" class="h1"><b>Admin</b>LTE</router-link>
+    <AuthLayout>
+        <p class="login-box-msg">Enter your new password</p>
+
+        <form @submit.prevent="setNewPassword">
+            <div class="input-group mb-1">
+                <input
+                    v-model="user.password"
+                    type="password"
+                    class="form-control"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="10"
+                    :class="{ 'is-invalid': !!userError.password }"
+                />
+                <div class="input-group-text">
+                    <span class="fas fa-lock"></span>
                 </div>
-                <div class="card-body">
-                    <p class="login-box-msg">Enter your new password</p>
-                    <form @submit.prevent="setNewPassword">
-                        <div class="input-group mb-3">
-                            <input
-                                v-model="user.password"
-                                type="password"
-                                class="form-control"
-                                :class="{ 'is-invalid': !!userError.password }"
-                                placeholder="Password"
-                                autocomplete
-                            />
-                            <div class="input-group-append">
-                                <div class="input-group-text">
-                                    <span class="fas fa-lock"></span>
-                                </div>
-                            </div>
-                            <div class="invalid-feedback">
-                                {{ userError.password }}
-                            </div>
-                        </div>
-                        <div class="input-group mb-3">
-                            <input
-                                v-model="user.password_confirmation"
-                                type="password"
-                                class="form-control"
-                                placeholder="Confirm Password"
-                                autocomplete
-                            />
-                            <div class="input-group-append">
-                                <div class="input-group-text">
-                                    <span class="fas fa-lock"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-8"></div>
-                            <div class="col-4">
-                                <button
-                                    type="submit"
-                                    class="btn btn-primary btn-block"
-                                >
-                                    Reset
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                    <p class="mb-1">
-                        <router-link
-                            :to="{ name: 'auth.signin' }"
-                            class="text-center"
-                            >Go back to login</router-link
-                        >
-                    </p>
-                    <p class="mb-0">
-                        <router-link
-                            :to="{ name: 'auth.signup' }"
-                            class="text-center"
-                            >Register a new membership</router-link
-                        >
-                    </p>
+                <div class="invalid-feedback">{{ userError.password }}</div>
+            </div>
+            <div class="form-text mb-3">Use 6 to 10 characters.</div>
+
+            <div class="input-group mb-3">
+                <input
+                    v-model="user.password_confirmation"
+                    type="password"
+                    class="form-control"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="10"
+                />
+                <div class="input-group-text">
+                    <span class="fas fa-lock"></span>
                 </div>
             </div>
-        </div>
-    </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-key me-2"></i>
+                    Reset password
+                </button>
+            </div>
+        </form>
+
+        <p class="mt-3 mb-1">
+            <RouterLink :to="{ name: 'auth.signin' }">
+                Go back to login
+            </RouterLink>
+        </p>
+        <p class="mb-0">
+            <RouterLink :to="{ name: 'auth.signup' }">
+                Register a new membership
+            </RouterLink>
+        </p>
+    </AuthLayout>
 </template>
 
 <script setup>
 import axios from "axios";
-import Swal from "sweetalert2";
 import { reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import AuthLayout from "@/components/layout/AuthLayout.vue";
 import { LoadingModal, MessageModal, CloseModal } from "@/functions/swal";
+
 const route = useRoute();
 const router = useRouter();
 

@@ -1,46 +1,44 @@
 <template>
-    <div class="login-page">
-        <div class="login-box">
-            <div class="card card-outline card-primary">
-                <div class="card-header text-center">
-                    <router-link to="/" class="h1"><b>Admin</b>LTE</router-link>
-                </div>
-                <div class="card-body">
-                    <div
-                        v-if="status"
-                        :class="{
-                            'alert alert-success': status === 'success',
-                            'alert alert-danger': status === 'error',
-                        }"
-                        role="alert"
-                    >
-                        {{ message }}
-                    </div>
-                    <p class="mb-1">
-                        <router-link
-                            :to="{ name: 'auth.signin' }"
-                            class="text-center"
-                            >Go back to login</router-link
-                        >
-                    </p>
-                    <p class="mb-0">
-                        <router-link
-                            :to="{ name: 'auth.signup' }"
-                            class="text-center"
-                            >Register a new membership</router-link
-                        >
-                    </p>
-                </div>
-            </div>
+    <AuthLayout>
+        <p class="login-box-msg">Email verification</p>
+
+        <div
+            v-if="status"
+            :class="{
+                'alert alert-success': status === 'success',
+                'alert alert-danger': status === 'error',
+            }"
+            role="alert"
+        >
+            <i
+                :class="{
+                    'fas fa-check-circle me-2': status === 'success',
+                    'fas fa-exclamation-circle me-2': status === 'error',
+                }"
+            ></i>
+            {{ message }}
         </div>
-    </div>
+
+        <p class="mb-1">
+            <RouterLink :to="{ name: 'auth.signin' }">
+                Go back to login
+            </RouterLink>
+        </p>
+        <p class="mb-0">
+            <RouterLink :to="{ name: 'auth.signup' }">
+                Register a new membership
+            </RouterLink>
+        </p>
+    </AuthLayout>
 </template>
 
 <script setup>
 import axios from "axios";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
+import AuthLayout from "@/components/layout/AuthLayout.vue";
 import { LoadingModal, CloseModal } from "@/functions/swal";
+
 const route = useRoute();
 
 const status = ref(null);

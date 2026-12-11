@@ -23,12 +23,13 @@ const router = createRouter({
             path: "/",
             name: "auth.signin",
             component: Signin,
-            meta: { guarded: false },
+            meta: { guarded: false, title: "Sign in" },
         },
         {
             path: "/signout",
             name: "auth.signout",
             component: Signout,
+            meta: { title: "Sign out" },
             // This route has no guarded meta because it use for both authenticated and unauthenticated users.
             // The authentication state will be handled in the SignOut component.
         },
@@ -36,31 +37,31 @@ const router = createRouter({
             path: "/signup",
             name: "auth.signup",
             component: Signup,
-            meta: { guarded: false },
+            meta: { guarded: false, title: "Sign up" },
         },
         {
             path: "/verify/email",
             name: "auth.verify.email",
             component: VerifyEmail,
-            meta: { guarded: false },
+            meta: { guarded: false, title: "Verify email" },
         },
         {
             path: "/reset-password",
             name: "auth.reset-password",
             component: ResetPassword,
-            meta: { guarded: false },
+            meta: { guarded: false, title: "Reset password" },
         },
         {
             path: "/set-new-password",
             name: "auth.set-new-password",
             component: SetNewPassword,
-            meta: { guarded: false },
+            meta: { guarded: false, title: "Set new password" },
         },
         {
             path: "/google/oauth/callback",
             name: "auth.google.oauth.callback",
             component: GoogleOAuth,
-            meta: { guarded: false },
+            meta: { guarded: false, title: "Google sign in" },
         },
         {
             path: "/profile",
@@ -71,7 +72,7 @@ const router = createRouter({
                 footer: Footer,
                 default: Profile,
             },
-            meta: { guarded: true },
+            meta: { guarded: true, title: "Profile" },
         },
         {
             path: "/dashboard",
@@ -82,7 +83,7 @@ const router = createRouter({
                 footer: Footer,
                 default: Dashboard,
             },
-            meta: { guarded: true },
+            meta: { guarded: true, title: "Dashboard" },
         },
         {
             path: "/tests",
@@ -93,7 +94,7 @@ const router = createRouter({
                 footer: Footer,
                 default: Test,
             },
-            meta: { guarded: true },
+            meta: { guarded: true, title: "Tests" },
         },
         {
             path: "/students",
@@ -104,13 +105,19 @@ const router = createRouter({
                 footer: Footer,
                 default: Student,
             },
-            meta: { guarded: true },
+            meta: { guarded: true, title: "Students" },
         },
         {
             path: "/:pathMatch(.*)*",
             redirect: "/dashboard",
         },
     ],
+});
+
+router.afterEach((to) => {
+    document.title = to.meta.title
+        ? `${to.meta.title} | Chat System`
+        : "Chat System";
 });
 
 export default router;

@@ -3,7 +3,7 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h3 class="mb-0">Profile</h3>
+                    <h1 class="mb-0 fs-3">Profile</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-end">
@@ -24,15 +24,10 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="card card-primary card-outline">
-                        <div class="card-body box-profile">
+                        <div class="card-body text-center">
                             <div class="text-center">
                                 <img
-                                    class="profile-user-img img-fluid rounded-circle"
-                                    style="
-                                        width: 100px;
-                                        height: 100px;
-                                        object-fit: cover;
-                                    "
+                                    class="profile-avatar rounded-circle shadow mb-3"
                                     :src="
                                         previewImage ||
                                         userStore.profile_image ||
@@ -83,12 +78,15 @@
                                 </div>
                             </div>
 
-                            <h3 class="profile-username text-center mt-2">
+                            <h3 class="h5 mt-2 mb-1">
                                 {{ userStore.name }}
                             </h3>
-                            <p class="text-muted text-center">
+                            <p class="text-secondary text-center mb-2">
                                 {{ userStore.email }}
                             </p>
+                            <span class="badge text-bg-primary">
+                                {{ roleLabel }}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -126,6 +124,7 @@
                                                     type="password"
                                                     class="form-control"
                                                     placeholder="Current Password"
+                                                    autocomplete="current-password"
                                                     :class="{
                                                         'is-invalid':
                                                             !!userError.current_password,
@@ -149,6 +148,7 @@
                                                     type="password"
                                                     class="form-control"
                                                     placeholder="New Password"
+                                                    autocomplete="new-password"
                                                     :class="{
                                                         'is-invalid':
                                                             !!userError.new_password,
@@ -172,6 +172,7 @@
                                                     type="password"
                                                     class="form-control"
                                                     placeholder="Confirm Password"
+                                                    autocomplete="new-password"
                                                 />
                                             </div>
                                         </div>
@@ -180,15 +181,19 @@
                                             <div class="offset-sm-3 col-sm-9">
                                                 <button
                                                     type="reset"
-                                                    class="me-3 btn btn-danger"
+                                                    class="me-3 btn btn-outline-secondary"
                                                 >
+                                                    <i class="fas fa-times me-1"></i>
                                                     Cancel
                                                 </button>
                                                 <button
                                                     type="submit"
-                                                    class="btn btn-outline-primary"
+                                                    class="btn btn-primary"
                                                 >
-                                                    Save
+                                                    <i
+                                                        class="fas fa-save me-1"
+                                                    ></i>
+                                                    Save changes
                                                 </button>
                                             </div>
                                         </div>
@@ -205,7 +210,7 @@
 
 <script setup>
 import emptyImage from "@/assets/images/emptyImage.png";
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import { useUserStore } from "@/stores/user";
 import { CloseModal, LoadingModal, MessageModal } from "@/functions/swal";
 import { useRouter } from "vue-router";
@@ -218,6 +223,14 @@ import {
 
 const userStore = useUserStore();
 const router = useRouter();
+
+const roleLabel = computed(() => {
+    const labels = {
+        _ADMINISTRATOR_: "Administrator",
+        _DOCUMENT_CONTROLLER_: "Document Controller",
+    };
+    return labels[userStore.level] || "Member";
+});
 
 const user = reactive({
     current_password: "",
